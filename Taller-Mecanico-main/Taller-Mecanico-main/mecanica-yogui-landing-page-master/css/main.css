@@ -1,0 +1,500 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Open Sans", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  font-family: "Racing Sans One", cursive;
+  font-size: 4.8em;
+}
+
+h2 {
+  font-family: "Racing Sans One", cursive;
+  font-size: 4em;
+}
+
+h3 {
+  font-family: "Racing Sans One", cursive;
+}
+
+.main-header {
+  position: relative;
+  background: url(../img/neumaticosss.jpg);
+  background-size: cover;
+  min-height: 31.5em;
+}
+
+.nosotros-section {
+  position: relative;
+  background: url(../img/Fondo2.jpg);
+  background-size: cover;
+  background-attachment: fixed;
+  padding: 3rem 0;
+}
+
+.contacto-section {
+  position: relative;
+  background: url(../img/fondooo.jpg);
+  background-size: cover;
+  background-attachment: fixed;
+  padding: 3rem 0;
+}
+
+.background-overlay {
+  background: rgba(45, 52, 54, 0.8);
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+}
+
+.navbar {
+  box-shadow: 2px 2px 5px #000000;
+  opacity: 0.9;
+  flex-wrap: nowrap;
+}
+
+/* LOGO SIN FONDO BLANCO - SOLO EFECTOS */
+.navbar-brand {
+  border-right: 0px solid rgba(0, 0, 0, 0.2);
+  padding: 5px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.navbar-brand:hover {
+  transform: translateY(-2px);
+}
+
+.navbar-brand img {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  border-radius: 8px;
+  background: transparent; /* Eliminado el fondo blanco */
+}
+
+.navbar-brand:hover img {
+  transform: scale(1.15) rotate(2deg);
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.5));
+}
+
+.jumbotron {
+  width: 100%;
+}
+
+iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+.form-control:focus {
+  border-color: #ee5f5b;
+  box-shadow: 0 0 0 0.2rem rgba(238, 95, 91, 0.25);
+  transition: all 0.3s ease;
+}
+
+#mp-container {
+  background-color: #ededed;
+}
+
+.jumbotron {
+  padding: 2rem 1rem;
+}
+
+label {
+  font-size: larger;
+}
+
+#logo {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border-radius: 10px;
+  background: transparent; /* Eliminado el gradiente blanco */
+  padding: 0; /* Eliminado el padding */
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,0.4));
+}
+
+#logo:hover {
+  transform: scale(1.2) rotate(3deg);
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.6));
+}
+
+/* ========== ANIMACIONES PARA TODOS LOS BOTONES ========== */
+
+/* Botones principales */
+.btn {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  border-radius: 100%;
+  transform: scale(1, 1) translate(-50%);
+  transform-origin: 50% 50%;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 14px rgba(0, 0, 0, 0.3);
+}
+
+.btn:hover::after {
+  animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0, 0);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(20, 20);
+    opacity: 0;
+  }
+}
+
+/* Botón específico del header (rojo) */
+.btn-danger {
+  background: linear-gradient(135deg, #ee5f5b 0%, #d9534f 100%);
+  border: none;
+  padding: 12px 30px;
+  border-radius: 50px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.btn-danger:hover {
+  background: linear-gradient(135deg, #d9534f 0%, #c9302c 100%);
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 10px 20px rgba(238, 95, 91, 0.4);
+}
+
+/* Botón "Cómo llegar" (verde) */
+.btn-custom-llegar {
+  background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+  border: none;
+  border-radius: 50px;
+  padding: 12px 30px;
+  font-weight: 600;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-custom-llegar:hover {
+  background: linear-gradient(135deg, #1e7e34 0%, #145a20 100%);
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(40, 167, 69, 0.5);
+}
+
+.btn-custom-llegar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: 0.5s;
+}
+
+.btn-custom-llegar:hover::before {
+  left: 100%;
+}
+
+/* Botones de redes sociales */
+.btn-success, .btn-info, .btn-primary {
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.btn-success:hover {
+  transform: translateY(-3px) rotate(-2deg);
+  box-shadow: 0 6px 12px rgba(40, 167, 69, 0.4);
+}
+
+.btn-info:hover {
+  transform: translateY(-3px) rotate(2deg);
+  box-shadow: 0 6px 12px rgba(23, 162, 184, 0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 6px 12px rgba(0, 123, 255, 0.4);
+}
+
+/* Botón de envío del formulario */
+.btn-block {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  background: linear-gradient(135deg, #ee5f5b 0%, #d9534f 100%);
+  border: none;
+  border-radius: 10px;
+  padding: 15px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.btn-block:hover {
+  background: linear-gradient(135deg, #d9534f 0%, #c9302c 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(238, 95, 91, 0.4);
+}
+
+/* ========== WHATSAPP FLOTANTE MEJORADO ========== */
+.whatsapp-float {
+  position: fixed;
+  width: 70px;
+  height: 70px;
+  bottom: 30px;
+  right: 30px;
+  background: linear-gradient(135deg, #25d366 0%, #1da851 100%);
+  color: #FFF;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 35px;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  text-decoration: none;
+  animation: pulse-green 2s infinite, float 3s ease-in-out infinite;
+  transform: translateY(0);
+}
+
+.whatsapp-float:hover {
+  background: linear-gradient(135deg, #1da851 0%, #128C7E 100%);
+  transform: scale(1.15) rotate(10deg);
+  box-shadow: 0 10px 30px rgba(37, 211, 102, 0.6);
+  color: white;
+  text-decoration: none;
+}
+
+.whatsapp-float.whatsapp-scrolling {
+  bottom: 30px;
+}
+
+.whatsapp-icon {
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.whatsapp-float:hover .whatsapp-icon {
+  transform: rotate(20deg) scale(1.2);
+}
+
+@keyframes pulse-green {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 20px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* ========== ESTILOS PARA EL MAPA ========== */
+.map-container {
+  position: relative;
+  width: 100%;
+  margin-bottom: 20px;
+  transition: all 0.5s ease;
+}
+
+.map-iframe {
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  height: 500px !important;
+  border: 3px solid #ee5f5b;
+}
+
+.map-iframe:hover {
+  transform: scale(1.02);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* ========== TARJETAS DE SERVICIOS ========== */
+.card {
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card:hover {
+  transform: translateY(-15px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.card-img-top {
+  transition: transform 0.7s ease;
+}
+
+.card:hover .card-img-top {
+  transform: scale(1.1);
+}
+
+.card-body {
+  transition: all 0.3s ease;
+}
+
+.card:hover .card-body {
+  background: linear-gradient(to bottom, rgba(0,0,0,0.05) 0%, transparent 100%);
+}
+
+/* ========== ANIMACIONES DE ENTRADA ========== */
+.main-header, .nosotros-section, #servicios, .contacto-section {
+  animation: fadeIn 1s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== ANIMACIÓN PARA LOS ICONOS ========== */
+.fa-3x {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.fa-3x:hover {
+  transform: scale(1.2) rotate(5deg);
+}
+
+/* ========== ENLACES DEL NAVBAR ========== */
+.nav-link {
+  position: relative;
+  transition: all 0.3s ease;
+  padding: 8px 15px !important;
+  border-radius: 5px;
+  margin: 0 5px;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 50%;
+  background-color: #ee5f5b;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 80%;
+  left: 10%;
+}
+
+.nav-link:hover {
+  background: rgba(238, 95, 91, 0.1);
+  transform: translateY(-2px);
+}
+
+/* ========== MEJORAS PARA EL FORMULARIO ========== */
+.form-control {
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  border: 1px solid #495057;
+}
+
+.form-control:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(238, 95, 91, 0.2);
+}
+
+/* ========== FOOTER ========== */
+footer a {
+  transition: all 0.3s ease;
+  position: relative;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+footer a:hover {
+  color: #ee5f5b !important;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .whatsapp-float {
+    width: 60px;
+    height: 60px;
+    bottom: 20px;
+    right: 20px;
+    font-size: 30px;
+  }
+  
+  .map-iframe {
+    height: 350px !important;
+  }
+  
+  h1 {
+    font-size: 3.5em;
+  }
+  
+  h2 {
+    font-size: 3em;
+  }
+  
+  .btn-custom-llegar {
+    padding: 10px 20px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .whatsapp-float {
+    width: 55px;
+    height: 55px;
+    bottom: 15px;
+    right: 15px;
+    font-size: 28px;
+  }
+  
+  .map-iframe {
+    height: 300px !important;
+  }
+  
+  .btn-custom-llegar {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+}
